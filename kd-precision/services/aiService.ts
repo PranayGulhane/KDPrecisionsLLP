@@ -1,14 +1,9 @@
-import OpenAI from "openai";
+import Groq from "groq-sdk";
 
-// Use Groq via OpenRouter through Replit's AI Integrations
-const openrouter = new OpenAI({
-  baseURL: process.env.AI_INTEGRATIONS_OPENROUTER_BASE_URL || "https://openrouter.ai/api/v1",
-  apiKey: process.env.AI_INTEGRATIONS_OPENROUTER_API_KEY || "",
-  dangerouslyAllowBrowser: true, // Safe because using Replit's managed API key
-  defaultHeaders: {
-    "HTTP-Referer": "https://kd-precision.replit.dev",
-    "X-Title": "KD Precision Chatbot",
-  },
+// Initialize Groq client with user's API key
+const groq = new Groq({
+  apiKey: process.env.GROQ_API_KEY || "",
+  dangerouslyAllowBrowser: true,
 });
 
 interface AIResponse {
@@ -17,7 +12,7 @@ interface AIResponse {
 }
 
 export const generateTechnicalResponse = async (userQuery: string): Promise<AIResponse> => {
-  if (!process.env.AI_INTEGRATIONS_OPENROUTER_API_KEY) {
+  if (!process.env.GROQ_API_KEY) {
     return {
       text: "I'm sorry, I cannot connect to the AI service at the moment. Please contact us directly at kd.enterprisespune@gmail.com.",
       sources: []
@@ -51,8 +46,8 @@ GUIDELINES:
 - If asked about quotes, direct them to use the contact form
 - You can provide general manufacturing information but don't invent specific product specs`;
 
-    const response = await openrouter.chat.completions.create({
-      model: "groq/mixtral-8x7b-32768", // Groq's Mixtral model via OpenRouter
+    const response = await groq.chat.completions.create({
+      model: "mixtral-8x7b-32768",
       messages: [
         {
           role: "system",

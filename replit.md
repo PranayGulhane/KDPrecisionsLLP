@@ -23,11 +23,30 @@ A React + Vite website for K D Precision LLP, a Pune-based manufacturer speciali
 - OpenAI SDK (for Groq integration via OpenRouter)
 
 ## AI Chatbot
-The chatbot is powered by **Groq** (Mixtral 8x7B model) through Replit's AI Integrations with OpenRouter. The integration:
-- Uses Groq's fast inference
-- Managed API key through Replit (no additional setup needed)
-- Built into the ChatWidget component
-- Responds to queries about manufacturing capabilities
+The chatbot is powered by **Groq** (Mixtral 8x7B model) using your own API key. The integration:
+- Uses Groq's fast inference for real-time responses
+- API key stored securely in Replit Secrets (GROQ_API_KEY)
+- Built into the ChatWidget component (floating button in bottom-right)
+- Responds to queries about manufacturing capabilities and products
+
+### Setup Instructions
+
+To use the chatbot with your Groq API key:
+
+1. Get a Groq API key:
+   - Visit https://console.groq.com/keys
+   - Sign up or log in
+   - Create an API key
+
+2. Add the key to Replit:
+   - In Replit, go to Secrets (lock icon on left sidebar)
+   - Add a new secret: `GROQ_API_KEY` = your API key
+   - The app will automatically use it
+
+3. Test the chatbot:
+   - Click the chat bubble in the bottom-right corner
+   - Type a question about CNC manufacturing, bolts, or K D Precision
+   - The chatbot will respond using Groq AI
 
 ## Development
 Run the development server:
