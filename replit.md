@@ -1,7 +1,7 @@
 # K D Precision LLP Website
 
 ## Overview
-A React + Vite website for K D Precision LLP, a Pune-based manufacturer specializing in CNC Turned Components, Job Work, and Industrial Fasteners.
+A React + Vite website for K D Precision LLP, a Pune-based manufacturer specializing in CNC Turned Components, Job Work, and Industrial Fasteners. Features an AI chatbot powered by Groq.
 
 ## Project Structure
 - `kd-precision/` - Main project directory
@@ -20,6 +20,14 @@ A React + Vite website for K D Precision LLP, a Pune-based manufacturer speciali
 - TypeScript
 - Tailwind CSS
 - Lucide React (icons)
+- OpenAI SDK (for Groq integration via OpenRouter)
+
+## AI Chatbot
+The chatbot is powered by **Groq** (Mixtral 8x7B model) through Replit's AI Integrations with OpenRouter. The integration:
+- Uses Groq's fast inference
+- Managed API key through Replit (no additional setup needed)
+- Built into the ChatWidget component
+- Responds to queries about manufacturing capabilities
 
 ## Development
 Run the development server:
